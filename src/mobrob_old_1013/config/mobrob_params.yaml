@@ -1,0 +1,40 @@
+/**:  # This can be used to set parameters in any namespace, any node. 
+# wheel_control:  # Alternatively, this would be used for a single node. And then more like it for other nodes. Within each node section there must be "ros__parameters:" indented. 
+    ros__parameters:
+      serial_data_port: "/dev/ttyUSB0"
+      serial_baud_rate: 57600
+      encoder_update_rate_hz: 100.0
+      counts_per_encoder_revolution: 12.0
+      max_enc_incr: 100.0
+      gear_ratio: 120.0
+      initial_delay: 5.0  # This is for "set_desired_wheel_speeds" - a delay to wait before moving, to ensure the first stage is not missed.       
+      wheel_width_sim: 0.151
+      wheel_width_model: 0.151
+      body_length: 0.235
+      wheel_radius_sim: 0.030
+      wheel_radius_model: 0.030
+      left_encoder_sign: 1
+      left_motor_sign: 1
+      right_encoder_sign: -1
+      right_motor_sign: -1
+      vel_left_f: 000.
+      vel_left_p: 2.
+      vel_left_i: 20.
+      vel_left_d: 0.
+      vel_right_f: 000.
+      vel_right_p: 2.
+      vel_right_i: 20.
+      vel_right_d: 0.
+      vel_integral_limit: 0.05
+      integral_resetting: false
+      cmd_rate_of_change_max: 50.
+      motor_command_max: 1.
+      speed_of_sound_meterspersec: 343.0
+      Vmax: 0.15 
+      Beta: 1.5  
+      gamma: 1.5  
+      angle_focus_factor: 0.0
+      waypoint_tolerance: 0.1
+      forward_only: false
+
+

@@ -1,0 +1,25 @@
+# Colcon outputs
+/build/
+/install/
+/log/
+/src/build/
+/src/install/
+/src/log/
+/src/build_dr/
+/src/install_dr/
+
+# Local recordings and machine-specific state
+/bags/
+*.bag
+*.mcap
+*.db3
+.agents/
+.aws/
+.codex/
+.lgd-*
+
+# Python and editor caches
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.DS_Store

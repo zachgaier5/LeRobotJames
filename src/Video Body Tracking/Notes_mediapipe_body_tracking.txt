@@ -1,0 +1,15 @@
+Here's a simple program that captures the webcam and uses MediaPipe to find the coordinates of the leg joints. 
+
+You'll have to ensure you have opencv and mediapipe installed, which for me were in a "pip" command: 
+    pip install opencv-python mediapipe
+
+There are three models - lite, full, heavy - that can be used. Lite didn't work so well, Heavy seems to be good but a bit slower. Didn't try Full yet, but it may be a good compromise. 
+The models ("LandMarker") are at these addresses — just drop them in the same folder and change which one on line 28:
+	https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task
+	https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task 
+	https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_heavy/float16/1/pose_landmarker_heavy.task 
+
+Evidently there are also special .task models for faces and for hands: learn more elsewhere and sub them in. 
+	FaceLandmarker
+	HandLandmarker
+

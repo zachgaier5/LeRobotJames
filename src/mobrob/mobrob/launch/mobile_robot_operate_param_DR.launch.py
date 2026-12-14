@@ -1,0 +1,65 @@
+from launch import LaunchDescription
+from launch_ros.actions import Node
+from launch.substitutions import PathJoinSubstitution
+from launch_ros.substitutions import FindPackageShare
+
+def generate_launch_description():
+    params_file = PathJoinSubstitution([
+                FindPackageShare('mobrob'), 'config', 'mobrob_params.yaml'])
+                # Should end up equivalent to: 
+                # '/home/pi/ros2_ws/install/mobrob/share/mobrob/config/mobrob_params.yaml'
+                # which is a symbolic link to: 
+                # '/home/pi/ros2_ws/src/mobrob/config/mobrob_params.yaml'
+
+    return LaunchDescription([
+        Node(
+            package='mobrob',
+            executable='sensors_raw',
+            name='sensors_raw',
+            namespace='robot_operate',
+            parameters=[params_file]
+        ),
+        Node(
+            package='mobrob',
+            executable='sensors_processor',
+            name='sensors_processor',
+            namespace='robot_operate',
+            parameters=[params_file]
+        ),
+        Node(
+            package='mobrob',
+            executable='wheel_control',
+            name='wheel_control',
+            namespace='robot_operate',
+            parameters=[params_file]
+        ),
+        Node(
+            package='mobrob',
+            executable='set_desired_wheel_speeds',
+            name='set_desired_wheel_speeds',
+            namespace='robot_control',
+            parameters=[params_file]
+        ),
+        
+# "dead_reckoning" node in the namespace "robot_estimate" 
+        Node( 
+            package='mobrob',
+            executable='dead_reckoning',
+            name='dead_reckoning',
+            namespace='robot_estimate',
+            parameters=[params_file]
+        ),
+
+# Then add a "mobile_robot_animator" node for the Estimated state
+# * name it "animator_estimated" and put it in the "robot_estimate" namespace . 
+# * Remap to make it subscribe to "/robot_pose_estimated" instead of "/robot_pose_simulated". 
+        Node( 
+            package='mobrob',
+            executable='mobile_robot_animator',
+            name='animator_estimated',
+            namespace='robot_estimate',
+            parameters=[params_file],
+            remappings=[('/robot_pose_simulated','/robot_pose_estimated')]
+        )
+    ])
+
